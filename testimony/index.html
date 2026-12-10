@@ -7,98 +7,111 @@
     <title>Share Your Testimony | Revival Hub</title>
     <meta name="description" content="Share what God has done. Send your testimony to the Revival Hub team, with your name or fully anonymous.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="testimony.css">
 </head>
 
-<body>
+<!-- Standalone testimony link: no site menu, no links to other pages -->
+<body class="rh-standalone">
 
-    <main class="wrap">
+    <div class="rh">
+        <main class="rh-wrap">
 
-        <!-- Brand -->
-        <header class="brand">
-            <img src="../images/revival-hub-logo.png" alt="Revival Hub" width="120" height="118">
-        </header>
+            <!-- Brand -->
+            <header class="rh-brand">
+                <img src="../images/revival-hub-logo.png" alt="Revival Hub" width="120" height="118">
+            </header>
 
-        <!-- Introduction -->
-        <section class="intro">
-            <h1>Testimony</h1>
-            <p class="script">Share what <span>God has done</span></p>
-            <div class="rule" aria-hidden="true"><span></span></div>
-            <p class="lead">
-                Big or small, your story can strengthen someone's faith.
-                Write it below. You can add your name, or stay fully anonymous.
-            </p>
-        </section>
+            <!-- Introduction -->
+            <section class="rh-intro">
+                <h1>Testimony</h1>
+                <p class="rh-tagline">Share what <span>God has done</span></p>
+                <p class="rh-lead">
+                    Big or small, your story can strengthen someone's faith.
+                    Write it below. You can add your name, or stay fully anonymous.
+                </p>
+            </section>
 
-        <!-- The Form -->
-        <form class="t-form" id="testimony-form"
-              action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <!-- The Form -->
+            <form class="rh-form" id="testimony-form"
+                  action="https://api.web3forms.com/submit" method="POST" novalidate>
 
-            <!-- Hidden settings for the form service -->
-            <input type="hidden" name="access_key" value="2558dcfa-369f-497b-81a1-b048f9293f24">
-            <input type="hidden" name="subject" value="New testimony - Revival Hub">
-            <input type="hidden" name="from_name" value="Revival Hub testimony form">
+                <!-- Hidden settings for the form service -->
+                <input type="hidden" name="access_key" value="2558dcfa-369f-497b-81a1-b048f9293f24">
+                <input type="hidden" name="subject" value="New testimony - Revival Hub">
+                <input type="hidden" name="from_name" value="Revival Hub testimony form">
 
-            <!-- Spam trap: real people never see or tick this -->
-            <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+                <!-- Spam trap: real people never see or tick this -->
+                <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
 
-            <!-- Anonymous switch -->
-            <label class="anon" for="anonymous">
-                <input type="checkbox" id="anonymous">
-                <span class="switch" aria-hidden="true"></span>
-                <span class="anon-text">
-                    <strong>Stay fully anonymous</strong>
-                    <small>Your name will not be sent with your testimony.</small>
-                </span>
-            </label>
+                <!-- Anonymous switch -->
+                <label class="rh-anon" for="anonymous">
+                    <input type="checkbox" id="anonymous">
+                    <span class="rh-switch" aria-hidden="true"></span>
+                    <span class="rh-anon-text">
+                        <strong>Stay fully anonymous</strong>
+                        <small>Your name will not be sent with your testimony.</small>
+                    </span>
+                </label>
 
-            <div class="field" id="name-field">
-                <label for="name">Your name</label>
-                <input type="text" id="name" name="name" autocomplete="name" maxlength="80"
-                       placeholder="e.g. Grace O.">
-                <p class="error-text" id="name-error" hidden>Please enter your name, or switch on "Stay fully anonymous".</p>
-            </div>
-
-            <div class="field">
-                <label for="role">I am a</label>
-                <select id="role" name="role">
-                    <option value="Not stated">Choose one (optional)</option>
-                    <option value="Candidate">Candidate</option>
-                    <option value="Member">Member</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label for="testimony">Your testimony</label>
-                <textarea id="testimony" name="testimony" rows="9" maxlength="3000"
-                          placeholder="Tell us what God did for you..."></textarea>
-                <div class="field-foot">
-                    <p class="error-text" id="testimony-error" hidden>Please write your testimony before sending.</p>
-                    <p class="count" id="char-count">0 / 3000</p>
+                <div class="rh-field" id="name-field">
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" maxlength="80"
+                           placeholder="e.g. Grace O.">
+                    <p class="rh-error" id="name-error" hidden>Please enter your name, or switch on "Stay fully anonymous".</p>
                 </div>
-            </div>
 
-            <label class="check" for="share">
-                <input type="checkbox" id="share" name="may_share" value="Yes">
-                <span>The Revival Hub team may share my testimony with the group.</span>
-            </label>
+                <div class="rh-field">
+                    <label for="role">I am a</label>
+                    <select id="role" name="role">
+                        <option value="Not stated">Choose one (optional)</option>
+                        <option value="Candidate">Candidate</option>
+                        <option value="Member">Member</option>
+                    </select>
+                </div>
 
-            <button type="submit" class="submit">Send My Testimony</button>
+                <div class="rh-field">
+                    <label for="testimony">Your testimony</label>
+                    <textarea id="testimony" name="testimony" rows="9" maxlength="3000"
+                              placeholder="Tell us what God did for you..."></textarea>
+                    <div class="rh-foot-row">
+                        <p class="rh-error" id="testimony-error" hidden>Please write your testimony before sending.</p>
+                        <p class="rh-count" id="char-count">0 / 3000</p>
+                    </div>
+                </div>
 
-            <div id="form-message" class="form-message" role="status" hidden></div>
+                <label class="rh-check" for="share">
+                    <input type="checkbox" id="share" name="may_share" value="Yes">
+                    <span>The Revival Hub team may share my testimony with the group.</span>
+                </label>
 
-        </form>
+                <button type="submit" class="rh-submit">Send My Testimony</button>
 
-        <footer class="foot">
-            <span></span>
-            <p>Raising Kingdom-Minded Believers</p>
-            <span></span>
-        </footer>
+                <div id="form-message" class="rh-message" role="alert" hidden></div>
 
-    </main>
+            </form>
+
+            <!-- Shown after the testimony is sent -->
+            <section class="rh-thanks" id="thanks" tabindex="-1" hidden>
+                <div class="rh-tick" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h2>Your testimony has been sent</h2>
+                <p>Thank you for sharing what God has done. God bless you.</p>
+                <blockquote class="rh-verse">
+                    <p>“And they overcame him by the blood of the Lamb, and by the word of their testimony.”</p>
+                    <cite>Revelation 12:11 (KJV)</cite>
+                </blockquote>
+                <button type="button" class="rh-again" id="send-another">Share another testimony</button>
+            </section>
+
+            <footer class="rh-sign">
+                <span></span>
+                <p>Raising Kingdom-Minded Believers</p>
+                <span></span>
+            </footer>
+
+        </main>
+    </div>
 
     <script src="testimony.js"></script>
 </body>

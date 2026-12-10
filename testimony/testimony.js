@@ -8,7 +8,9 @@ const testimonyBox = document.getElementById("testimony");
 const testimonyError = document.getElementById("testimony-error");
 const charCount = document.getElementById("char-count");
 const messageBox = document.getElementById("form-message");
-const submitButton = form.querySelector(".submit");
+const submitButton = form.querySelector(".rh-submit");
+const thanks = document.getElementById("thanks");
+const sendAnother = document.getElementById("send-another");
 
 
 // 2. Hide the name box when the person chooses to stay anonymous
@@ -21,7 +23,7 @@ anonSwitch.addEventListener("change", function () {
 });
 
 
-// 3. Live character counter
+// 3. Live character counter, and clear errors as the person types
 testimonyBox.addEventListener("input", function () {
     charCount.textContent = testimonyBox.value.length + " / 3000";
     if (testimonyBox.value.trim()) {
@@ -38,18 +40,30 @@ nameInput.addEventListener("input", function () {
 });
 
 
-// 4. A helper that shows a message to the user
-function showMessage(text, type) {
-    messageBox.textContent = text;
-    messageBox.className = "form-message " + type;
-    messageBox.hidden = false;
+// 4. Show the thank-you screen, or bring the form back
+function showThanks() {
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+    thanks.focus({ preventScroll: true });
 }
+
+sendAnother.addEventListener("click", function () {
+    form.reset();
+    nameField.classList.remove("is-hidden");
+    charCount.textContent = "0 / 3000";
+    messageBox.hidden = true;
+    thanks.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 
 // 5. Check the form, then send it without leaving the page
 form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
+    messageBox.hidden = true;
 
     const anonymous = anonSwitch.checked;
     let ok = true;
@@ -92,25 +106,17 @@ form.addEventListener("submit", async function (event) {
         const result = await response.json();
 
         if (result.success) {
-            showMessage(
-                "Thank you! Your testimony has been sent. God bless you for sharing.",
-                "success"
-            );
-            form.reset();
-            nameField.classList.remove("is-hidden");
-            charCount.textContent = "0 / 3000";
+            showThanks();
         } else {
-            showMessage(
-                "Sorry, something went wrong and your testimony was not sent. Please try again.",
-                "error"
-            );
+            messageBox.textContent = "Sorry, something went wrong and your testimony was not sent. Please try again.";
+            messageBox.className = "rh-message error";
+            messageBox.hidden = false;
         }
 
     } catch (error) {
-        showMessage(
-            "We could not connect. Please check your internet and try again.",
-            "error"
-        );
+        messageBox.textContent = "We could not connect. Please check your internet and try again.";
+        messageBox.className = "rh-message error";
+        messageBox.hidden = false;
     }
 
     submitButton.disabled = false;
