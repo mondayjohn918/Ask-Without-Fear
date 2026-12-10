@@ -23,7 +23,61 @@ anonSwitch.addEventListener("change", function () {
 });
 
 
-// 3. Live character counter, and clear errors as the person types
+// 3. Country and state: fill the country list, then show the matching states
+const countrySelect = document.getElementById("country");
+const stateField = document.getElementById("state-field");
+const stateLabel = document.getElementById("state-label");
+const stateSelect = document.getElementById("state");
+const stateText = document.getElementById("state-text");
+
+function addOption(select, text) {
+    const option = document.createElement("option");
+    option.value = text;
+    option.textContent = text;
+    select.appendChild(option);
+}
+
+TOP_COUNTRIES.forEach(function (name) { addOption(countrySelect, name); });
+const divider = document.createElement("option");
+divider.disabled = true;
+divider.textContent = "──────────";
+countrySelect.appendChild(divider);
+COUNTRIES.filter(function (name) { return !TOP_COUNTRIES.includes(name); })
+    .forEach(function (name) { addOption(countrySelect, name); });
+
+function updateStates() {
+    const country = countrySelect.value;
+    const states = STATES[country];
+
+    stateSelect.length = 1;
+    stateText.value = "";
+
+    if (country === "Not stated") {
+        stateField.classList.add("is-hidden");
+        return;
+    }
+
+    stateField.classList.remove("is-hidden");
+
+    if (states) {
+        stateLabel.textContent = states.label;
+        stateLabel.htmlFor = "state";
+        stateSelect.options[0].textContent = "Choose your " + states.label.toLowerCase();
+        states.list.forEach(function (name) { addOption(stateSelect, name); });
+        stateSelect.hidden = false;
+        stateText.hidden = true;
+    } else {
+        stateLabel.textContent = "State / region";
+        stateLabel.htmlFor = "state-text";
+        stateSelect.hidden = true;
+        stateText.hidden = false;
+    }
+}
+
+countrySelect.addEventListener("change", updateStates);
+
+
+// 4. Live character counter, and clear errors as the person types
 testimonyBox.addEventListener("input", function () {
     charCount.textContent = testimonyBox.value.length + " / 3000";
     if (testimonyBox.value.trim()) {
@@ -40,7 +94,7 @@ nameInput.addEventListener("input", function () {
 });
 
 
-// 4. Show the thank-you screen, or bring the form back
+// 5. Show the thank-you screen, or bring the form back
 function showThanks() {
     form.hidden = true;
     thanks.hidden = false;
@@ -51,6 +105,7 @@ function showThanks() {
 sendAnother.addEventListener("click", function () {
     form.reset();
     nameField.classList.remove("is-hidden");
+    updateStates();
     charCount.textContent = "0 / 3000";
     messageBox.hidden = true;
     thanks.hidden = true;
@@ -59,7 +114,7 @@ sendAnother.addEventListener("click", function () {
 });
 
 
-// 5. Check the form, then send it without leaving the page
+// 6. Check the form, then send it without leaving the page
 form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
@@ -93,6 +148,11 @@ form.addEventListener("submit", async function (event) {
         formData.set("name", anonymous ? "Anonymous" : nameInput.value.trim());
         formData.set("anonymous", anonymous ? "Yes" : "No");
         if (!formData.has("may_share")) formData.set("may_share", "No");
+        if (!stateSelect.hidden) {
+            formData.set("state", stateSelect.value);
+        } else {
+            formData.set("state", stateText.value.trim() || "Not stated");
+        }
 
         const response = await fetch(form.action, {
             method: "POST",

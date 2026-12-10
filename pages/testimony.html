@@ -85,9 +85,24 @@
                 <label for="role">I am a</label>
                 <select id="role" name="role">
                     <option value="Not stated">Choose one (optional)</option>
-                    <option value="Candidate">Candidate</option>
+                    <option value="Admin">Admin</option>
                     <option value="Member">Member</option>
                 </select>
+            </div>
+
+            <div class="rh-field">
+                <label for="country">Country</label>
+                <select id="country" name="country">
+                    <option value="Not stated">Choose your country (optional)</option>
+                </select>
+            </div>
+
+            <div class="rh-field is-hidden" id="state-field">
+                <label for="state" id="state-label">State</label>
+                <select id="state" name="state">
+                    <option value="Not stated">Choose your state</option>
+                </select>
+                <input type="text" id="state-text" maxlength="80" placeholder="Type your state or region" hidden>
             </div>
 
             <div class="rh-field">
@@ -154,6 +169,7 @@
 
     </footer>
 
+    <script src="../testimony/places.js"></script>
     <script src="../testimony/testimony.js"></script>
 </body>
 </html>
