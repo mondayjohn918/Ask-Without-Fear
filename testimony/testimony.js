@@ -37,17 +37,22 @@ function addOption(select, text) {
     select.appendChild(option);
 }
 
-TOP_COUNTRIES.forEach(function (name) { addOption(countrySelect, name); });
-const divider = document.createElement("option");
-divider.disabled = true;
-divider.textContent = "──────────";
-countrySelect.appendChild(divider);
-COUNTRIES.filter(function (name) { return !TOP_COUNTRIES.includes(name); })
-    .forEach(function (name) { addOption(countrySelect, name); });
+// places.js holds the lists; if it ever fails to load, the rest of the form still works
+const hasPlaces = typeof COUNTRIES !== "undefined" && typeof STATES !== "undefined";
+
+if (hasPlaces) {
+    TOP_COUNTRIES.forEach(function (name) { addOption(countrySelect, name); });
+    const divider = document.createElement("option");
+    divider.disabled = true;
+    divider.textContent = "──────────";
+    countrySelect.appendChild(divider);
+    COUNTRIES.filter(function (name) { return !TOP_COUNTRIES.includes(name); })
+        .forEach(function (name) { addOption(countrySelect, name); });
+}
 
 function updateStates() {
     const country = countrySelect.value;
-    const states = STATES[country];
+    const states = hasPlaces ? STATES[country] : null;
 
     stateSelect.length = 1;
     stateText.value = "";
