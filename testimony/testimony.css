@@ -1,0 +1,186 @@
+/* Revival Hub testimony form: colours taken from the Revival Hub flyers */
+:root {
+    --bg: #120d0c;
+    --bg-2: #1b1412;
+    --card: rgba(255, 255, 255, 0.04);
+    --card-line: rgba(255, 255, 255, 0.08);
+    --ivory: #f4ede4;
+    --mute: rgba(244, 237, 228, 0.66);
+    --red: #c8393a;
+    --red-2: #e0524a;
+    --gold: #e2c06a;
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100dvh;
+    background:
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(150, 40, 30, 0.35), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, rgba(150, 40, 30, 0.3), transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--ivory);
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px 48px;
+}
+
+/* Brand */
+.brand { display: flex; justify-content: center; }
+.brand img { width: 120px; height: auto; }
+
+/* Introduction */
+.intro { text-align: center; margin-top: 18px; }
+.intro h1 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.4rem, 15vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ivory);
+}
+.script {
+    font-family: "Kaushan Script", cursive;
+    font-size: clamp(1.5rem, 6vw, 2.1rem);
+    color: var(--gold);
+    margin-top: 6px;
+}
+.script span { color: var(--red-2); }
+
+.rule {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin: 18px auto 0; width: min(320px, 80%);
+}
+.rule::before, .rule::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(226, 192, 106, 0.6));
+}
+.rule::after { transform: scaleX(-1); }
+.rule span {
+    width: 8px; height: 8px; border: 1px solid var(--gold); transform: rotate(45deg);
+}
+
+.lead { margin: 18px auto 0; max-width: 480px; color: var(--mute); }
+
+/* Form */
+.t-form {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 20px;
+    display: flex; flex-direction: column; gap: 20px;
+}
+
+.honeypot { display: none; }
+
+.field { display: flex; flex-direction: column; gap: 8px; transition: opacity .25s ease; }
+.field.is-hidden { display: none; }
+
+label { font-weight: 700; font-size: 0.95rem; }
+
+input[type="text"], select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ivory);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+textarea { resize: vertical; min-height: 200px; }
+select { appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e2c06a' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+select option { background: var(--bg-2); color: var(--ivory); }
+::placeholder { color: rgba(244, 237, 228, 0.38); }
+
+input[type="text"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--red-2);
+    box-shadow: 0 0 0 3px rgba(224, 82, 74, 0.25);
+}
+.invalid { border-color: var(--red-2) !important; }
+
+.field-foot { display: flex; justify-content: space-between; gap: 12px; }
+.count { margin-left: auto; white-space: nowrap;font-size: 0.85rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.error-text { font-size: 0.88rem; color: #ff8b80; }
+
+/* Anonymous switch */
+.anon {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: rgba(200, 57, 58, 0.08);
+    border: 1px solid rgba(200, 57, 58, 0.28);
+    cursor: pointer;
+}
+.anon input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch {
+    flex: none; position: relative; width: 48px; height: 28px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.16);
+    transition: background .2s ease;
+}
+.switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--ivory);
+    transition: transform .2s ease;
+}
+.anon input:checked + .switch { background: var(--red); }
+.anon input:checked + .switch::after { transform: translateX(20px); }
+.anon input:focus-visible + .switch { outline: 2px solid var(--gold); outline-offset: 3px; }
+.anon-text { display: flex; flex-direction: column; line-height: 1.35; }
+.anon-text strong { font-size: 1rem; }
+.anon-text small { color: var(--mute); font-size: 0.85rem; font-weight: 500; }
+
+/* Share checkbox */
+.check { display: flex; align-items: flex-start; gap: 12px; font-weight: 500; color: var(--mute); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--red); }
+
+/* Button */
+.submit {
+    font: inherit; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(180deg, var(--red-2), var(--red));
+    border: 0; border-radius: var(--radius);
+    padding: 16px 20px; min-height: 52px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(200, 57, 58, 0.3);
+    transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+    touch-action: manipulation;
+}
+.submit:hover { box-shadow: 0 14px 30px rgba(200, 57, 58, 0.4); }
+.submit:active { transform: scale(0.98); }
+.submit:disabled { opacity: 0.6; cursor: wait; }
+.submit:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Messages */
+.form-message { padding: 14px 16px; border-radius: var(--radius); font-weight: 600; }
+.form-message.success { background: rgba(80, 170, 110, 0.14); border: 1px solid rgba(80, 170, 110, 0.4); color: #a7e3b9; }
+.form-message.error { background: rgba(224, 82, 74, 0.12); border: 1px solid rgba(224, 82, 74, 0.4); color: #ffb0a8; }
+
+/* Footer */
+.foot { display: flex; align-items: center; gap: 14px; margin-top: 36px; }
+.foot span { flex: 1; height: 1px; background: rgba(226, 192, 106, 0.4); }
+.foot p { font-style: italic; color: var(--mute); font-size: 0.95rem; white-space: nowrap; }
+
+@media (max-width: 420px) {
+    .t-form { padding: 18px; }
+    .foot p { white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
