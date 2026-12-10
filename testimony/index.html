@@ -7,7 +7,7 @@
     <title>Share Your Testimony | Revival Hub</title>
     <meta name="description" content="Share what God has done. Send your testimony to the Revival Hub team, with your name or fully anonymous.">
 
-    <link rel="stylesheet" href="testimony.css?v=20261210">
+    <link rel="stylesheet" href="testimony.css?v=20261210b">
 </head>
 
 <!-- Standalone testimony link: no site menu, no links to other pages -->
@@ -54,19 +54,20 @@
                 </label>
 
                 <div class="rh-field" id="name-field">
-                    <label for="name">Your name</label>
-                    <input type="text" id="name" name="name" autocomplete="name" maxlength="80"
+                    <label for="name">Your name <span class="rh-req" aria-hidden="true">*</span></label>
+                    <input type="text" id="name" name="name" aria-required="true" autocomplete="name" maxlength="80"
                            placeholder="e.g. Grace O.">
                     <p class="rh-error" id="name-error" hidden>Please enter your name, or switch on "Stay fully anonymous".</p>
                 </div>
 
                 <div class="rh-field">
-                    <label for="role">I am a</label>
-                    <select id="role" name="role">
-                        <option value="Not stated">Choose one (optional)</option>
+                    <label for="role">I am a <span class="rh-req" aria-hidden="true">*</span></label>
+                    <select id="role" name="role" aria-required="true">
+                        <option value="">Choose one</option>
                         <option value="Admin">Admin</option>
                         <option value="Member">Member</option>
                     </select>
+                    <p class="rh-error" id="role-error" hidden>Please choose Admin or Member.</p>
                 </div>
 
                 <div class="rh-field">
@@ -85,8 +86,8 @@
                 </div>
 
                 <div class="rh-field">
-                    <label for="testimony">Your testimony</label>
-                    <textarea id="testimony" name="testimony" rows="9" maxlength="3000"
+                    <label for="testimony">Your testimony <span class="rh-req" aria-hidden="true">*</span></label>
+                    <textarea id="testimony" name="testimony" aria-required="true" rows="9" maxlength="3000"
                               placeholder="Tell us what God did for you..."></textarea>
                     <div class="rh-foot-row">
                         <p class="rh-error" id="testimony-error" hidden>Please write your testimony before sending.</p>
@@ -128,7 +129,7 @@
         </main>
     </div>
 
-    <script src="places.js?v=20261210"></script>
-    <script src="testimony.js?v=20261210"></script>
+    <script src="places.js?v=20261210b"></script>
+    <script src="testimony.js?v=20261210b"></script>
 </body>
 </html>

@@ -109,6 +109,7 @@ body.rh-standalone .rh { min-height: 100dvh; }
 
 .rh-foot-row { display: flex; justify-content: space-between; gap: 12px; }
 .rh-count { margin: 0 0 0 auto; font-size: 13px; color: var(--rh-mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rh-req { color: var(--rh-red-soft); }
 .rh-error { margin: 0; font-size: 14px; color: #ff8b80; }
 
 /* Anonymous switch */

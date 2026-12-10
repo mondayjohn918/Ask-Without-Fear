@@ -4,6 +4,8 @@ const anonSwitch = document.getElementById("anonymous");
 const nameField = document.getElementById("name-field");
 const nameInput = document.getElementById("name");
 const nameError = document.getElementById("name-error");
+const roleSelect = document.getElementById("role");
+const roleError = document.getElementById("role-error");
 const testimonyBox = document.getElementById("testimony");
 const testimonyError = document.getElementById("testimony-error");
 const charCount = document.getElementById("char-count");
@@ -91,6 +93,13 @@ testimonyBox.addEventListener("input", function () {
     }
 });
 
+roleSelect.addEventListener("change", function () {
+    if (roleSelect.value) {
+        roleError.hidden = true;
+        roleSelect.classList.remove("invalid");
+    }
+});
+
 nameInput.addEventListener("input", function () {
     if (nameInput.value.trim()) {
         nameError.hidden = true;
@@ -133,12 +142,20 @@ form.addEventListener("submit", async function (event) {
         nameInput.classList.add("invalid");
         ok = false;
     }
+    if (!roleSelect.value) {
+        roleError.hidden = false;
+        roleSelect.classList.add("invalid");
+        ok = false;
+    }
     if (!testimonyBox.value.trim()) {
         testimonyError.hidden = false;
         testimonyBox.classList.add("invalid");
         ok = false;
     }
     if (!ok) {
+        messageBox.textContent = "Please fill in the fields marked * before sending.";
+        messageBox.className = "rh-message error";
+        messageBox.hidden = false;
         (form.querySelector(".invalid") || testimonyBox).focus();
         return;
     }
